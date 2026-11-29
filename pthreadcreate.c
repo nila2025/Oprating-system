@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <pthread.h> // pthread types and functions
 
-void* child() {
+void* child(void* params) {
 	printf("This is the child thread.\n");
 }
 
