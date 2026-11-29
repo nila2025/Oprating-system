@@ -19,33 +19,35 @@ void* philosopher(void* params) {
 
     int left = id;
     int right = (id + 1) % NUM_PHILOSOPHERS;
+
     unsigned int seed = (unsigned int)time(NULL) + id;
-    int first = left;
-    int second = right;
+    int first = left; // Här Ätpinne som tas först 
+    int second = right; // Här  Ätpinne som tas sist
 
     if (id == 4) {
         first = right;
         second = left;
     }
+
     int thinkTime = 1 + rand_r(&seed) % 5;
 
     printf("%s is thinking for %d seconds.\n", names[id], thinkTime);
 
     sleep(thinkTime );
 
-    printf("%s is trying to take the left chopstick %d.\n", names[id], first);
-    pthread_mutex_lock(&chopsticks[first]);
-    printf("%s has taken the left chopstick %d.\n", names[id], first);
+    printf("%s is trying to take chopstick %d.\n", names[id], first);
+    pthread_mutex_lock(&chopsticks[first]); //Här
+    printf("%s has taken chopstick %d.\n", names[id], first);
 
     int waitTime = 2 + rand_r(&seed) % 7;
 
-    printf("%s is thinking for %d seconds while holding the left chopstick %d.\n", names[id], waitTime, first);
+    printf("%s is thinking for %d seconds while holding chopstick %d.\n", names[id], waitTime, first);
 
     sleep(waitTime);
 
     printf("%s is trying to take the chopstick %d.\n", names[id], second);
-    pthread_mutex_lock(&chopsticks[second]);
-    printf("%s has taken the chopstick %d.\n", names[id], second);
+    pthread_mutex_lock(&chopsticks[second]); //Här
+    printf("%s has taken chopstick %d.\n", names[id], second);
 
     int eatTime = 5 + rand_r(&seed) % 6;
     printf("%s is eating for %d seconds.\n", names[id], eatTime);
